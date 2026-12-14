@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.RW5Companion" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/rw5_cyan</item>
+    </style>
+
+    <style name="Theme.RW5Companion.Splash" parent="Theme.RW5Companion">
+        <item name="android:windowBackground">@drawable/splash_background</item>
+    </style>
+</resources>

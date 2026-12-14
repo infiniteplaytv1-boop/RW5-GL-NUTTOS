@@ -1,0 +1,22 @@
+name: Host C11 Build & Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  host-c-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and run RW5-NutOS C test suite
+        run: make test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rw5-host-binaries
+          path: |
+            build/rw5_host_test
+            build/rw5_cli
+            build/rw5_nsh
+            dist-bin/*

@@ -35,7 +35,7 @@ export const SshTerminalPanel: React.FC = () => {
     {
       id: 2,
       kind: 'sys',
-      text: 'Backed by compiled C binary RW5-NutOS/build/rw5_nsh --ssh. Type "help" for NuttX NSH built-ins.',
+      text: 'Backed by compiled C binary build/rw5_nsh --ssh. Type "help" for NuttX NSH built-ins.',
     },
   ]);
 
@@ -132,7 +132,7 @@ export const SshTerminalPanel: React.FC = () => {
             </div>
             <div className="flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400">
               <ShieldCheck className="w-3.5 h-3.5" />
-              Executes compiled C binary RW5-NutOS/build/rw5_nsh
+              Executes compiled C binary build/rw5_nsh
             </div>
           </div>
         </div>

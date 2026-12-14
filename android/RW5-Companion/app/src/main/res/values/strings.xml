@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RW5 Companion</string>
+    <string name="nav_dashboard">Home</string>
+    <string name="nav_apps">Apps</string>
+    <string name="nav_maps">Morocco</string>
+    <string name="nav_ssh">SSH</string>
+    <string name="nav_controls">System</string>
+</resources>

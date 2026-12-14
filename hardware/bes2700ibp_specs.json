@@ -1,0 +1,44 @@
+{
+  "product": "Redmi Watch 5 Global",
+  "model": "M2462W1",
+  "display": {
+    "identifier": "LTALM057",
+    "type": "AMOLED",
+    "diagonal_inches": 2.07,
+    "width_px": 432,
+    "height_px": 514,
+    "ppi": 324,
+    "refresh_hz": 60,
+    "peak_nits": 1500,
+    "interface": "MIPI DSI (2.5D GPU + alpha-blending controller)",
+    "dsi_init_verified": false
+  },
+  "soc": {
+    "vendor": "Bestechnic",
+    "part": "BES2700iBP",
+    "arch": "ARMv8-M Mainline",
+    "main_cpu": "Dual STAR-MC1",
+    "npu": "Dual BECO NPU",
+    "sensor_hub": "STAR-MC1 + BECO NPU",
+    "abi": "EABI hard-float (fpv5-sp-d16, Thumb-2)"
+  },
+  "connectivity": {
+    "bluetooth": "5.3 Dual-Mode + BLE",
+    "gnss": ["GPS", "Galileo", "GLONASS", "BeiDou", "QZSS"]
+  },
+  "power": {
+    "battery_mah": 550,
+    "nominal_days": 24
+  },
+  "memory": {
+    "user_accessible_storage_mb": 164,
+    "sip_flash_total_mb": null,
+    "sip_psram_mb": null,
+    "partition_table_verified": false
+  },
+  "security": {
+    "bootloader_preservation_required": true,
+    "firmware_flashing_enabled": false,
+    "reason": "Hardware flash layout and bootloader signature protocol unverified without device firmware dump."
+  }
+}

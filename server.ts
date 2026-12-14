@@ -10,7 +10,7 @@ import { createServer as createViteServer } from 'vite';
 
 const execFileAsync = promisify(execFile);
 const ROOT_DIR = process.cwd();
-const RW5_ROOT = path.resolve(ROOT_DIR, 'RW5-NutOS');
+const RW5_ROOT = ROOT_DIR;
 const DIST_BIN_DIR = path.join(RW5_ROOT, 'dist-bin');
 const NSH_BIN_PATH = path.join(RW5_ROOT, 'build', 'rw5_nsh');
 
@@ -47,8 +47,13 @@ function collectWorkspaceTree(dir: string, relBase = ''): TreeNode[] {
   for (const entry of entries) {
     if (
       entry.name === 'build' ||
+      entry.name === 'build-arm' ||
+      entry.name === 'dist' ||
       entry.name === 'dist-bin' ||
       entry.name === '.git' ||
+      entry.name === '.aistudio' ||
+      entry.name === '.gmp_cache' ||
+      entry.name === '.playwright-cli' ||
       entry.name === 'node_modules'
     ) {
       continue;
@@ -222,8 +227,8 @@ async function startServer() {
       return;
     }
     const resolved = path.resolve(RW5_ROOT, relPath);
-    if (!resolved.startsWith(RW5_ROOT + path.sep)) {
-      res.status(403).json({ error: 'Path outside RW5-NutOS rejected' });
+    if (!resolved.startsWith(RW5_ROOT + path.sep) || path.basename(resolved).startsWith('.env')) {
+      res.status(403).json({ error: 'Path rejected' });
       return;
     }
     if (!fs.existsSync(resolved) || fs.statSync(resolved).isDirectory()) {
@@ -322,9 +327,9 @@ async function startServer() {
         return;
       }
 
-      if (cmd === 'ls /workspace' || cmd === 'ls /RW5-NutOS') {
-        const items = fs.readdirSync(RW5_ROOT).sort().join('  ');
-        res.json({ ok: true, output: `RW5-NutOS:\n  ${items}`, exitCode: 0 });
+      if (cmd === 'ls /workspace' || cmd === 'ls /RW5-NutOS' || cmd === 'ls /') {
+        const items = fs.readdirSync(RW5_ROOT).filter((n) => !n.startsWith('.env')).sort().join('  ');
+        res.json({ ok: true, output: `RW5-NutOS (/):\n  ${items}`, exitCode: 0 });
         return;
       }
       if (cmd === 'ls /dist-bin') {
@@ -344,7 +349,7 @@ async function startServer() {
         ok: true,
         output: (stdout || stderr).trimEnd(),
         exitCode: 0,
-        binary: 'RW5-NutOS/build/rw5_nsh',
+        binary: 'build/rw5_nsh',
       });
     } catch (err: unknown) {
       const e = err as { code?: number; stdout?: string; stderr?: string; message?: string };
