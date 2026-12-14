@@ -1,0 +1,8 @@
+{
+  "name": "RW5-NutOS & Companion Workbench",
+  "description": "Custom NuttX + LVGL smartwatch OS host simulator, Lua/RPK/BLE protocol stack, and Android 7+ (API 24) RW5 Companion workbench for Redmi Watch 5 Global (M2462W1).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

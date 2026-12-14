@@ -1,0 +1,2 @@
+-keep class com.rw5.companion.ble.** { *; }
+-keep class com.rw5.companion.rpk.** { *; }

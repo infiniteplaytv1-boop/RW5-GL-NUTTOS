@@ -1,0 +1,29 @@
+# RW5-NutOS Kconfig for Redmi Watch 5 Global (M2462W1 / BES2700iBP)
+
+menu "RW5-NutOS Target Configuration"
+
+config ARCH_CHIP_BES2700IBP
+    bool "Bestechnic BES2700iBP (Dual STAR-MC1 ARMv8-M)"
+    default y
+
+config RW5_DISPLAY_LTALM057
+    bool "LTALM057 432x514 60Hz MIPI DSI AMOLED Panel"
+    default y
+
+config RW5_LVGL_LIQUID_GLASS
+    bool "Enable LVGL 9 Liquid Glass Compositor & Spring Physics"
+    default y
+
+config RW5_LUA_SANDBOX
+    bool "Enable Sandboxed Lua Watchface Engine"
+    default y
+
+config RW5_QUICKJS_VELA_RPK
+    bool "Enable QuickJS Runtime & Xiaomi Vela RPK Manager"
+    default y
+
+config RW5_ALLOW_UNVERIFIED_FLASH_WRITE
+    bool "Allow Firmware Flashing (DISABLED UNTIL VERIFIED)"
+    default n
+
+endmenu

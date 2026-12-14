@@ -1,0 +1,32 @@
+name: NuttX ARMv8-M Target Check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  arm-cortex-m33-compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ARM embedded toolchain
+        run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi binutils-arm-none-eabi
+      - name: Compile core modules for ARMv8-M Mainline (STAR-MC1 / Cortex-M33)
+        working-directory: RW5-NutOS
+        run: |
+          mkdir -p build-arm
+          for src in animation/rw5_spring.c security/rw5_security.c firmware/rw5_fw_verify.c \
+                     protocol/rw5_ble_protocol.c watchfaces/rw5_lua_sandbox.c rpk/rw5_rpk.c \
+                     runtime/rw5_js_runtime.c applications/rw5_apps.c ui/rw5_ui_lvgl.c \
+                     bluetooth/rw5_gatt_service.c bsp/bes2700ibp/rw5_board_init.c \
+                     drivers/display/ltalm057_mipi_dsi.c drivers/touch/rw5_touch_i2c.c \
+                     recovery/rw5_recovery.c; do
+            arm-none-eabi-gcc -std=c11 -mcpu=cortex-m33 -mthumb -mfpu=fpv5-sp-d16 -mfloat-abi=hard \
+              -ffunction-sections -fdata-sections -Wall -Wextra -Werror -I. -c "$src" \
+              -o "build-arm/$(basename "$src" .c).o"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rw5-arm-objects
+          path: RW5-NutOS/build-arm/*.o
